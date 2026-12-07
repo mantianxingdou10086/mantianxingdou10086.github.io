@@ -36,3 +36,28 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *{animation:non
 /* 正文和辅助信息也保持可读，不以极小字号营造精致感。 */
 .post-link p{font-size:13px;max-width:65ch}.post-meta{font-size:11px}.post-date{font-size:12px}.project-info p{font-size:13px}.sidebar-intro{font-size:14px}.sidebar-bottom{font-size:13px}.hero p{font-size:14px}.hero-kicker{font-size:14px}.site-footer{font-size:11px}
 @media(max-width:760px){.post-link p{font-size:12px}.post-meta{font-size:10px}.post-date{font-size:10px}.hero p{font-size:13px}.hero-kicker{font-size:11px}.site-footer{font-size:10px}}
+
+/* 首页近况：桌面并排，窄屏按阅读顺序堆叠。 */
+.intro-strip:has(+ .profile-highlights){border-bottom:0;padding-bottom:14px}
+.profile-highlights{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.profile-highlight{display:flex;flex-direction:column;align-items:flex-start;padding:18px 22px 8px;min-width:0}
+.profile-highlight--award{border-inline-start:1px solid var(--line);background:#eaf0f8;border-radius:0 11px 11px 0}
+.profile-highlight h2{margin:0;color:var(--muted);font:500 13px/1.5 var(--sans)}
+.profile-highlight p{margin:6px 0 0;font-size:17px;font-weight:600;line-height:1.5}
+.profile-highlight strong{color:var(--accent);white-space:nowrap}
+.profile-highlight a{display:inline-flex;align-items:center;min-height:44px;margin-top:auto;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.profile-highlight a:hover{color:var(--ink)}
+.timeline-item .timeline-award{color:var(--accent);font-size:15px;font-weight:700}
+@media(max-width:760px){
+  .profile-highlights{grid-template-columns:minmax(0,1fr)}
+  .profile-highlight{padding:14px 16px 4px}
+  .profile-highlight--award{border-inline-start:0;border-top:1px solid var(--line);border-radius:0 0 11px 11px}
+  .profile-highlight p{font-size:16px}
+}
+
+.image-tools{display:flex;align-items:center;gap:4px 12px;flex-wrap:wrap;margin:0 0 10px}
+.image-tools button{min-height:44px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--accent);font-size:13px}
+.image-tools button:hover:not(:disabled){border-color:var(--accent)}
+.image-tools p{margin:0;font-size:12px}
+.article-image{margin:22px 0}
+.article-image img{display:block;max-width:100%;height:auto;border-radius:6px}
